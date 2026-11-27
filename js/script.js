@@ -143,101 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-    /* ======================================
-       03. ROOMS — PROJECT FILTERS
-    ====================================== */
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-
-    const projectCards = document.querySelectorAll(".room-card");
-
-    const roomsGallery = document.querySelector(".rooms-gallery");
-
-    const noResults = document.querySelector(".no-results");
-
-    if (
-        filterButtons.length &&
-        projectCards.length &&
-        roomsGallery
-    ) {
-
-        filterButtons.forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                const selectedFilter = button.dataset.filter;
-
-                /* UPDATE ACTIVE BUTTON */
-
-                filterButtons.forEach(btn => {
-
-                    const isActive = btn === button;
-
-                    btn.classList.toggle("active", isActive);
-
-                    btn.setAttribute(
-                        "aria-pressed",
-                        String(isActive)
-                    );
-
-                });
-
-
-                /* FILTER PROJECTS */
-
-                let visibleCount = 0;
-
-                projectCards.forEach(card => {
-
-                    const categories = (
-                        card.dataset.category || ""
-                    ).split(/\s+/);
-
-                    const matches =
-                        selectedFilter === "all" ||
-                        categories.includes(selectedFilter);
-
-                    card.classList.toggle(
-                        "is-hidden",
-                        !matches
-                    );
-
-                    card.hidden = !matches;
-
-                    if (matches) {
-
-                        visibleCount++;
-
-                        card.classList.add("is-visible");
-
-                    }
-
-                });
-
-
-                /* CHANGE GALLERY LAYOUT */
-
-                roomsGallery.classList.toggle(
-                    "is-filtered",
-                    selectedFilter !== "all"
-                );
-
-
-                /* EMPTY STATE */
-
-                if (noResults) {
-
-                    noResults.hidden = visibleCount !== 0;
-
-                }
-
-            });
-
-        });
-
-    }
-
-
 
     /* ======================================
        04. BACK TO TOP
@@ -423,131 +328,72 @@ if (heroVideo && videoToggle) {
 }
 
 
-
 /* ==========================================
-   ROOMS — FILTERS AND VIEW
+   ROOMS — CATEGORY FILTERS
 ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const filters = document.querySelectorAll(
+    const buttons = document.querySelectorAll(
         ".rooms-filters button"
     );
 
-    const projects = document.querySelectorAll(
-        ".rooms-project"
+    const collections = document.querySelectorAll(
+        ".rooms-collection"
     );
 
-    const viewButtons = document.querySelectorAll(
-        ".rooms-view-options button"
-    );
+    if (!buttons.length || !collections.length) return;
 
-    const gallery = document.querySelector(
-        ".rooms-gallery-grid"
-    );
+    function filterCollections(category) {
 
-    /* CATEGORY FILTERS */
+        // ACTIVE BUTTON
 
-    filters.forEach(button => {
+        buttons.forEach(button => {
 
-        button.addEventListener("click", () => {
+            const isActive = button.dataset.filter === category;
 
-            const category = button.dataset.filter;
+            button.classList.toggle("active", isActive);
 
-            filters.forEach(filter => {
-                filter.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-            projects.forEach(project => {
-
-                const show =
-                    category === "all" ||
-                    project.dataset.category === category;
-
-                project.hidden = !show;
-
-            });
+            button.setAttribute("aria-pressed", String(isActive));
 
         });
 
-    });
+        // PAUSE VIDEOS
 
-    /* GRID / LIST VIEW */
-
-    viewButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const view = button.dataset.view;
-
-            viewButtons.forEach(item => {
-                item.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-            if (gallery) {
-                gallery.classList.toggle(
-                    "list-view",
-                    view === "list"
-                );
-            }
-
+        document.querySelectorAll(".film-video video").forEach(video => {
+            video.pause();
         });
 
-    });
+        // SHOW SELECTED CATEGORY
 
-});
+        collections.forEach(collection => {
 
+            const matches =
+                category === "all" ||
+                collection.dataset.category === category;
 
-
-/* ==========================================
-   ROOMS — DIFFERENT CATEGORY LAYOUTS
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    const filters = document.querySelectorAll(
-        ".rooms-filters button"
-    );
-
-    const sections = document.querySelectorAll(
-        ".rooms-category-content"
-    );
-
-    function showCategory(category) {
-
-        filters.forEach(button => {
-
-            const active =
-                button.dataset.filter === category;
-
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", String(active));
-
-        });
-
-        sections.forEach(section => {
-
-            section.hidden =
-                section.dataset.content !== category;
+            collection.hidden = !matches;
 
         });
 
     }
 
-    filters.forEach(button => {
+    // BUTTON CLICK
+
+    buttons.forEach(button => {
 
         button.addEventListener("click", () => {
-            showCategory(button.dataset.filter);
+
+            filterCollections(button.dataset.filter);
+
         });
 
     });
 
-    // Initial category
-    showCategory("editorial");
+    // INITIAL CATEGORY
+
+    filterCollections("all");
 
 });
+
 
