@@ -35,7 +35,6 @@
             <a href="index.html" aria-current="page">HOME</a>
             <a href="rooms.html">ROOMS</a>
             <a href="about.html">ABOUT</a>
-            <a href="mailto:hello@example.com">CONTACT ↗</a>
 
         </nav>
 
@@ -242,117 +241,65 @@
 
         <!-- ASYMMETRIC GALLERY -->
 
-        <div class="selected-work-gallery">
+        <div class="selected-carousel" role="region" aria-label="Selected work">
 
 
-            <!-- PROJECT 01 -->
+            <div class="selected-carousel-track" id="selected-work-slides">
 
-            <a href="rooms.html"
-            class="selected-piece piece-01">
-
-                <div class="selected-piece-image">
-
-                    <img src="gallery/Editorial Design 1.jpeg"
-                        alt="Lo que permanece">
-
-                    <div class="selected-piece-overlay">
-                        <span>HEAT WAVE IN PARIS</span>
+                <a href="rooms.html" class="selected-piece">
+                    <div class="selected-piece-image">
+                        <img src="gallery/Home 3.jpeg" alt="">
+                        <div class="selected-piece-overlay">
+                            <span>Heat Wave In Paris</span>
+                        </div>
                     </div>
+                    <span class="piece-number" aria-hidden="true">001</span>
+                </a>
 
-                </div>
-
-                <span class="piece-number">001</span>
-
-            </a>
-
-
-
-            <!-- PROJECT 02 -->
-
-            <a href="rooms.html"
-            class="selected-piece piece-02">
-
-                <div class="selected-piece-image">
-
-                    <img src="gallery/Photography 8.jpeg"
-                        alt="Bare Studio">
-
-                    <div class="selected-piece-overlay">
-                        <span>Heat Wave In Paris</span>
+                <a href="rooms.html" class="selected-piece">
+                    <div class="selected-piece-image">
+                        <img src="gallery/Home 2.jpeg" alt="">
+                        <div class="selected-piece-overlay">
+                            <span>You Are Gone. Calvin Remains.</span>
+                        </div>
                     </div>
+                    <span class="piece-number" aria-hidden="true">002</span>
+                </a>
 
-                </div>
-
-                <span class="piece-number">002</span>
-
-            </a>
-
-
-
-            <!-- PROJECT 03 -->
-
-            <a href="rooms.html"
-            class="selected-piece piece-03">
-
-                <div class="selected-piece-image">
-
-                    <img src="gallery/Home 3.jpeg"
-                        alt="Visual Diary">
-
-                    <div class="selected-piece-overlay">
-                        <span>VISUAL DIARY</span>
+                <a href="rooms.html" class="selected-piece">
+                    <div class="selected-piece-image">
+                        <img src="gallery/Home 1.jpeg" alt="">
+                        <div class="selected-piece-overlay">
+                            <span>VISUAL DIARY</span>
+                        </div>
                     </div>
-
-                </div>
-
-                <span class="piece-number">003</span>
-
-            </a>
+                    <span class="piece-number" aria-hidden="true">003</span>
+                </a>
 
 
-
-            <!-- PROJECT 04 -->
-
-            <a href="rooms.html"
-            class="selected-piece piece-04">
-
-                <div class="selected-piece-image">
-
-                    <img src="gallery/work04.jpg"
-                        alt="Visual Studies">
-
-                    <div class="selected-piece-overlay">
-                        <span>VISUAL STUDIES</span>
+                <a href="rooms.html" class="selected-piece">
+                    <div class="selected-piece-image">
+                        <img src="gallery/Packaging 2.jpeg" alt="">
+                        <div class="selected-piece-overlay">
+                            <span>What Does Our Brain Believe In?</span>
+                        </div>
                     </div>
+                    <span class="piece-number" aria-hidden="true">004</span>
+                </a>
 
-                </div>
-
-                <span class="piece-number">004</span>
-
-            </a>
+            </div>
 
 
 
-            <!-- PROJECT 05 -->
+            <div class="selected-carousel-controls">
+                <button type="button" class="carousel-prev"
+                        aria-controls="selected-work-slides"
+                        aria-label="Previous project" disabled>←</button>
 
-            <a href="rooms.html"
-            class="selected-piece piece-05">
-
-                <div class="selected-piece-image">
-
-                    <img src="gallery/work05.jpg"
-                        alt="Moving Images">
-
-                    <div class="selected-piece-overlay">
-                        <span>MOVING IMAGES</span>
-                    </div>
-
-                </div>
-
-                <span class="piece-number">005</span>
-
-            </a>
-
+                <button type="button" class="carousel-next"
+                        aria-controls="selected-work-slides"
+                        aria-label="Next project">→</button>
+            </div>
         </div>
 
 

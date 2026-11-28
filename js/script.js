@@ -396,3 +396,127 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+    const detail = document.querySelector("#room-detail");
+    const roomsHeader = document.querySelector(".rooms-header");
+    const collections = document.querySelector(".rooms-collections");
+
+    if (!detail || !roomsHeader || !collections) return;
+
+    const backButton = detail.querySelector(".room-detail-back");
+    const detailMedia = detail.querySelector(".room-detail-media");
+    const detailTitle = detail.querySelector("#room-detail-title");
+    const detailMeta = detail.querySelector(".room-detail-meta");
+    const detailDescription = detail.querySelector(".room-detail-description");
+
+    let previousButton;
+    let previousScroll = 0;
+
+    function openProject(card, media, button) {
+        const info = card.querySelector(".collection-info");
+
+        previousButton = button;
+        previousScroll = window.scrollY;
+
+        collections.querySelectorAll("video").forEach(video => video.pause());
+
+        detailTitle.textContent = info.querySelector("h3").textContent.trim();
+        detailMeta.textContent = info.querySelector("span")?.textContent.trim() ?? "";
+        detailDescription.textContent =
+            card.dataset.description || info.querySelector("p")?.textContent.trim() || "";
+
+        const largeMedia = media.cloneNode(true);
+
+        if (largeMedia instanceof HTMLVideoElement) {
+            largeMedia.controls = true;
+            largeMedia.autoplay = false;
+        } else {
+            largeMedia.loading = "eager";
+        }
+
+        detailMedia.replaceChildren(largeMedia);
+
+        roomsHeader.hidden = true;
+        collections.hidden = true;
+        detail.hidden = false;
+
+        detailTitle.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    backButton.addEventListener("click", () => {
+        detailMedia.querySelector("video")?.pause();
+        detailMedia.replaceChildren();
+        detail.hidden = true;
+
+        roomsHeader.hidden = false;
+        collections.hidden = false;
+
+        previousButton?.focus({ preventScroll: true });
+        window.scrollTo({ top: previousScroll, behavior: "instant" });
+    });
+
+    const cards = collections.querySelectorAll(
+        ".collection-project, .photo-series-item"
+    );
+
+    cards.forEach(card => {
+        const title = card.querySelector(".collection-info h3")?.textContent.trim();
+        const media = card.querySelector("video, img");
+
+        if (!title || !media) return;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-controls", "room-detail");
+        button.setAttribute("aria-label", "View project: " + title);
+
+        if (media instanceof HTMLVideoElement) {
+            button.className = "room-film-link";
+            button.textContent = "View film ↗";
+            card.append(button);
+        } else {
+            button.className = "room-project-image";
+            media.before(button);
+            button.append(media);
+        }
+
+        button.addEventListener("click", () => openProject(card, media, button));
+    });
+});
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const carousel = document.querySelector(".selected-carousel");
+    if (!carousel) return;
+
+    const track = carousel.querySelector(".selected-carousel-track");
+    const previous = carousel.querySelector(".carousel-prev");
+    const next = carousel.querySelector(".carousel-next");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateButtons() {
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= maxScroll - 1;
+    }
+
+    function moveSlide(direction) {
+        const current = Math.round(track.scrollLeft / track.clientWidth);
+
+        track.scrollTo({
+            left: (current + direction) * track.clientWidth,
+            behavior: reducedMotion.matches ? "instant" : "smooth"
+        });
+    }
+
+    previous.addEventListener("click", () => moveSlide(-1));
+    next.addEventListener("click", () => moveSlide(1));
+    track.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+    updateButtons();
+});

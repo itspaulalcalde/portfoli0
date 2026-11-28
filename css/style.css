@@ -3324,6 +3324,7 @@ body:has(.video-hero) .site-nav a::after {
 .rooms-collection .poster-grid img {
     aspect-ratio: 3 / 4;
     object-fit: contain;
+    object-position: left top;
 }
 
 
@@ -4146,4 +4147,659 @@ body:has(.video-hero) .site-nav a::after {
 .rooms-collection[data-category="photography"] .claudio-series > .collection-header {
     border-top: 1px solid #ddd;
     padding-top: clamp(20px, 3vw, 36px);
+}
+
+
+/* ==========================================
+   RESPONSIVE — HOME, ROOMS & ABOUT
+========================================== */
+
+body {
+    overflow-x: clip;
+}
+
+/* Cabecera fija al hacer scroll, también en Home */
+
+.site-header,
+body:has(.video-hero) .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: var(--header-height);
+    padding-block: 0;
+    align-items: center;
+    background: #fff;
+    color: #111;
+}
+
+body:has(.video-hero) .site-nav a::after {
+    background: #111;
+}
+
+#selected-work {
+    scroll-margin-top: var(--header-height);
+}
+
+/* HOME */
+
+.video-hero {
+    height: auto;
+    min-height: 0;
+}
+
+.video-hero-content {
+    height: auto;
+    min-height: max(360px, calc(100svh - var(--header-height)));
+    gap: 24px;
+}
+
+.hero-center h1 {
+    font-size: clamp(32px, 12vw, 160px);
+}
+
+/* ROOMS */
+
+.rooms-header {
+    padding-inline: var(--page-padding);
+}
+
+.rooms-header h1 {
+    font-size: clamp(52px, 12vw, 120px);
+    letter-spacing: -.07em;
+}
+
+.rooms-collection[hidden] {
+    display: none !important;
+}
+
+/* TABLET Y MÓVIL */
+
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 70px;
+    }
+
+    .site-header .menu-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 8px 0 28px;
+        color: #111;
+        letter-spacing: .08em;
+    }
+
+    /* Dos líneas que forman una cruz al abrir el menú */
+
+    .menu-button::before,
+    .menu-button::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: calc(50% - 4px);
+        width: 18px;
+        height: 1px;
+        background: currentColor;
+        transition: transform .2s ease;
+    }
+
+    .menu-button::after {
+        top: calc(50% + 3px);
+    }
+
+    .menu-button[aria-expanded="true"]::before {
+        transform: translateY(3.5px) rotate(45deg);
+    }
+
+    .menu-button[aria-expanded="true"]::after {
+        transform: translateY(-3.5px) rotate(-45deg);
+    }
+
+    .site-header .site-nav {
+        position: absolute;
+        inset: 100% 0 auto;
+        display: none;
+        width: 100%;
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 24px var(--page-padding) 32px;
+        background: #fff;
+        color: #111;
+        border-bottom: 1px solid #dedede;
+    }
+
+    .site-header .site-nav.is-open,
+    body:has(.video-hero) .site-nav.is-open {
+        display: flex;
+        background: #fff;
+        color: #111;
+        border-bottom-color: #dedede;
+    }
+
+    .site-header .site-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 22px;
+        letter-spacing: -.04em;
+    }
+
+    .site-header :focus-visible,
+    .rooms-filters button:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    .rooms-filters {
+        flex-wrap: wrap;
+        gap: 6px 24px;
+    }
+
+    .rooms-filters button {
+        min-height: 44px;
+    }
+
+    .skills-grid {
+        column-gap: 36px;
+    }
+}
+
+/* MÓVIL */
+
+@media (max-width: 767px) {
+    .video-hero-content {
+        padding: 40px var(--page-padding) 24px;
+    }
+
+    .hero-center h1 span {
+        margin-left: .25em;
+    }
+
+    .rooms-header {
+        padding-top: 56px;
+    }
+
+    .rooms-header h1 {
+        margin: 56px 0 32px;
+    }
+
+    .rooms-controls {
+        margin-bottom: 24px;
+    }
+
+    .rooms-top,
+    .diary-meta,
+    .selected-work-header {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .archive-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 30px 18px;
+        aspect-ratio: auto;
+    }
+
+    .archive-grid .archive-photo {
+        position: static;
+        width: 90%;
+    }
+
+    .archive-grid .archive-photo:nth-of-type(even) {
+        justify-self: end;
+        margin-top: 36px;
+    }
+
+    .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+    }
+
+    .skills-title {
+        font-size: clamp(42px, 10vw, 65px);
+        margin-bottom: 36px;
+    }
+}
+
+/* Etiquetas de Selected Work visibles en pantallas táctiles */
+
+@media (hover: none) {
+    .selected-piece .selected-piece-overlay {
+        opacity: 1;
+    }
+
+    .selected-piece .selected-piece-overlay span {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-button::before,
+    .menu-button::after {
+        transition: none;
+    }
+}
+
+/* Galerías en una columna — tablet y móvil */
+@media (max-width: 1024px) {
+
+    /* HOME — Selected Work */
+    .selected-work-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+    }
+
+    .selected-work-gallery .selected-piece {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        width: 100%;
+        margin: 0;
+    }
+
+    /* ROOMS — Todas las categorías */
+    .rooms-collection .collection-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+    }
+
+    /* ROOMS — Serie Claudio */
+    .rooms-collection .photo-series-grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+    }
+
+    .photo-series-grid .photo-series-vertical,
+    .photo-series-grid .photo-series-horizontal {
+        grid-column: 1 / -1;
+        grid-row: auto;
+    }
+
+    /* ABOUT — Visual Diary */
+    .archive-section .archive-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        aspect-ratio: auto;
+    }
+
+    .archive-grid .archive-photo,
+    .archive-grid .archive-photo:nth-of-type(even) {
+        position: static;
+        width: 100%;
+        margin: 0;
+        justify-self: stretch;
+    }
+}
+
+/* Tipografía — tablet y móvil */
+@media (max-width: 1024px) {
+
+    /* HOME — etiquetas, títulos y controles del vídeo */
+    .hero-center > p,
+    .hero-subtitle,
+    .hero-bottom,
+    .hero-bottom .video-toggle,
+    .creative-intro-header,
+    .selected-work-header,
+    .selected-work-gallery .piece-number,
+    .selected-work-bottom {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .creative-welcome h2,
+    .selected-work-intro h2 {
+        font-size: clamp(26px, 4vw, 38px);
+    }
+
+    .creative-welcome p {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .selected-piece-overlay span {
+        font-size: 14px;
+    }
+
+    /* ROOMS — filtros, títulos y pies de foto */
+    .rooms-top,
+    .rooms-collection .collection-header span,
+    .rooms-collection .collection-info span {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .rooms-filters button {
+        font-size: 15px;
+    }
+
+    .rooms-collection .collection-header h2 {
+        font-size: clamp(24px, 3.5vw, 32px);
+    }
+
+    .rooms-collection .collection-info h3 {
+        font-size: 17px;
+        line-height: 1.3;
+    }
+
+    .rooms-collection .collection-info p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    /* ABOUT — intro, diario y skills */
+    .diary-meta,
+    .diary-section-label,
+    .archive-photo figcaption,
+    .diary-quote > span,
+    .skills-top {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .diary-intro .diary-heading p {
+        font-size: 20px;
+        line-height: 1.6;
+    }
+
+    .skills-group h3,
+    .skills-tags span {
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    /* Menú y footer */
+    .site-header .menu-button,
+    .footer .footer-brand p,
+    .footer .footer-bottom span {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}
+
+/* HOME — Menú transparente sobre el vídeo */
+body:has(.video-hero) .site-header {
+    background: transparent;
+    color: #fff;
+    margin-bottom: calc(-1 * var(--header-height));
+}
+
+body:has(.video-hero) .video-hero-content {
+    min-height: max(360px, 100svh);
+    padding-top: max(var(--header-height), 12svh);
+}
+
+/* Subrayado blanco en la navegación sobre el vídeo */
+body:has(.video-hero) .site-nav a::after {
+    background: #fff;
+}
+
+@media (max-width: 1024px) {
+    body:has(.video-hero) .site-header .menu-button {
+        color: #fff;
+    }
+
+    /* Subrayado oscuro dentro del desplegable blanco */
+    body:has(.video-hero) .site-nav.is-open a::after {
+        background: #111;
+    }
+}
+
+.rooms-header h1 {
+    font-size: clamp(32px, 6vw, 80px);
+    letter-spacing: -.07em;
+}
+
+/* ROOMS — Project detail */
+
+.rooms-header[hidden],
+.rooms-collections[hidden],
+.room-detail[hidden] {
+    display: none;
+}
+
+.room-project-image {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.room-film-link,
+.room-detail-back {
+    width: fit-content;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.room-film-link {
+    margin-top: 12px;
+}
+
+.room-film-link:hover,
+.room-detail-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.room-project-image:focus-visible,
+.room-film-link:focus-visible,
+.room-detail-back:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+}
+
+.room-detail {
+    padding-top: clamp(28px, 5vw, 72px);
+    padding-bottom: clamp(64px, 10vw, 140px);
+}
+
+.room-detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(24px, 6vw, 100px);
+    margin-top: 28px;
+}
+
+.room-detail-media img,
+.room-detail-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.room-detail-media img {
+    max-height: 85svh;
+    object-fit: contain;
+    object-position: left top;
+}
+
+.room-detail-meta:empty,
+.room-detail-description:empty {
+    display: none;
+}
+
+.room-detail-meta {
+    margin: 0 0 18px;
+    color: #666;
+    font-size: 12px;
+    letter-spacing: .06em;
+}
+
+.room-detail-info h1 {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 72px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.06em;
+    overflow-wrap: anywhere;
+}
+
+.room-detail-description {
+    max-width: 48ch;
+    margin: 20px 0 0;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+    .room-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-detail-info {
+        grid-row: 1;
+    }
+
+    .room-detail-media img {
+        max-height: none;
+    }
+}
+
+
+/* HOME — Selected Work carousel */
+
+.selected-carousel {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+}
+
+.selected-carousel-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.selected-carousel-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--light-gray, #dedede);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.selected-carousel-controls button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.selected-carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.selected-carousel-track .selected-piece {
+    display: block;
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+.selected-carousel-track .selected-piece-image {
+    aspect-ratio: 4 / 3;
+    background: #f7f7f7;
+}
+
+.selected-carousel-track .selected-piece-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.selected-carousel-track .piece-number {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Selected Work — ocultar la barra de desplazamiento */
+.selected-carousel-track {
+    scrollbar-width: none;
+}
+
+.selected-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Selected Work — mostrar las fotos sin efectos */
+.selected-carousel-track .selected-piece .selected-piece-overlay,
+.selected-carousel-track .selected-piece:hover .selected-piece-overlay,
+.selected-carousel-track .selected-piece:focus-visible .selected-piece-overlay {
+    opacity: 0;
+    transition: none;
+}
+
+.selected-carousel-track .selected-piece img,
+.selected-carousel-track .selected-piece:hover img {
+    transform: none;
+    transition: none;
+}
+
+/* Ocultar los números debajo de las fotos */
+.selected-carousel-track .piece-number {
+    display: none;
+}
+
+/* Fondo blanco, también en los márgenes de cada foto */
+.selected-carousel,
+.selected-carousel-track .selected-piece-image {
+    background: #fff;
+}
+
+.selected-carousel-controls {
+    justify-content: center;
+    margin: 16px 0 0;
+}
+
+.selected-carousel-track .selected-piece-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+}
+
+.selected-carousel-track .selected-piece-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.selected-carousel {
+    max-width: 450px;
+}
+
+.selected-carousel-track .selected-piece-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+}
+
+.selected-carousel-track .selected-piece-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
