@@ -3918,12 +3918,6 @@ body:has(.video-hero) .site-nav a::after {
 }
 
 
-/* SUBTLE HOVER */
-
-.photo-series-item:hover img {
-    opacity: 0.85;
-}
-
 /* TABLET */
 
 @media (max-width: 1024px) {
@@ -4139,4 +4133,17 @@ body:has(.video-hero) .site-nav a::after {
 
 .rooms-collection[hidden] {
     display: none;
+}
+
+.rooms-collections .collection-header {
+    border-top: 0;
+}
+
+.rooms-collection[data-category="photography"] .claudio-series {
+    margin-top: clamp(40px, 5vw, 72px);
+}
+
+.rooms-collection[data-category="photography"] .claudio-series > .collection-header {
+    border-top: 1px solid #ddd;
+    padding-top: clamp(20px, 3vw, 36px);
 }
