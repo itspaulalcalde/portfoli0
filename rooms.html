@@ -19,6 +19,29 @@
 
 </head>
 
+<script>
+    const roomButtons = document.querySelectorAll(".rooms-filters button[data-filter]");
+    const roomCollections = document.querySelectorAll(".rooms-collections .rooms-collection");
+
+    roomButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+
+        button.addEventListener("click", () => {
+            const category = button.dataset.filter;
+
+            roomCollections.forEach((collection) => {
+                collection.hidden = collection.dataset.category !== category;
+            });
+
+            roomButtons.forEach((filter) => {
+                const isActive = filter === button;
+                filter.classList.toggle("active", isActive);
+                filter.setAttribute("aria-pressed", String(isActive));
+            });
+        });
+    });
+</script>
+
 
 <body>
 
@@ -69,8 +92,8 @@
 
                 <div class="rooms-filters">
 
-                    <button data-filter="editorial">
-                        Editorial Design
+                    <button data-filter="collage">
+                        Collage
                     </button>
 
                     <button data-filter="branding">
@@ -108,7 +131,7 @@
             EDITORIAL DESIGN
         ======================================= -->
 
-        <section class="rooms-collection" data-category="editorial">
+        <section class="rooms-collection" data-category="collage" hidden>
 
 
             <div class="collection-grid editorial-grid">
@@ -117,9 +140,9 @@
                     <img src="gallery/Home 3.jpeg" alt="Editorial project 01">
 
                     <div class="collection-info">
-                        <h3>Lo que permanece</h3>
-                        <p>An editorial collection exploring memory, loss and the passage of time.</p>
-                        <span>01 / EDITORIAL — 2026</span>
+                        <h3>What the Mind Believes</h3>
+                        <p> A collage about what occupies our minds and what makes us believe.</p>
+                        <span>01 / COLLAGE — 2026</span>
                     </div>
                 </article>
 
@@ -127,9 +150,9 @@
                     <img src="gallery/Editorial Design 1.jpeg" alt="Editorial project 02">
 
                     <div class="collection-info">
-                        <h3>Editorial Studies</h3>
-                        <p>An exploration of typography, composition and imagery.</p>
-                        <span>02 / EDITORIAL — 2026</span>
+                        <h3>Dressed for Excess</h3>
+                        <p>	A collage on the excesses of Wall Street, where the suit grows larger than the man wearing it.</p>
+                        <span>02 / COLLAGE — 2026</span>
                     </div>
                 </article>
 
@@ -142,7 +165,7 @@
             BRANDING
         ======================================= -->
 
-        <section class="rooms-collection" data-category="branding">
+        <section class="rooms-collection" data-category="branding" hidden>
  
             <div class="collection-header">
                 <h2>Moco Museum.</h2>
@@ -151,81 +174,81 @@
             <div class="collection-grid branding-grid">
 
                 <article class="collection-project">
-                    <img src="gallery/" alt="Branding project 01">
+                    <img src="gallery/Packaging 1.jpeg" alt="Branding project 01">
 
                     <div class="collection-info">
-                        <h3>Bare Studio</h3>
-                        <p>Visual identity and brand concept.</p>
+                        <h3>Foil Pouch</h3>
+                        <p>Packaging.</p>
                         <span>01 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding02.jpg" alt="Branding project 02">
+                    <img src="gallery/Packaging 2.jpeg" alt="Branding project 02">
 
                     <div class="collection-info">
-                        <h3>Project 02</h3>
-                        <p>Visual identity and graphic system.</p>
+                        <h3>Tube Packaging</h3>
+                        <p>Packaging.</p>
                         <span>02 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding03.jpg" alt="Branding project 03">
+                    <img src="gallery/Packaging 3.jpeg" alt="Branding project 03">
 
                     <div class="collection-info">
-                        <h3>Project 03</h3>
-                        <p>Packaging and art direction.</p>
+                        <h3>Metal Tin</h3>
+                        <p>Packaging.</p>
                         <span>03 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding04.jpg" alt="Branding project 04">
+                    <img src="gallery/Papelería 1.jpeg" alt="Branding project 04">
 
                     <div class="collection-info">
-                        <h3>Project 04</h3>
-                        <p>Brand concept and visual exploration.</p>
+                        <h3>Publication Covers</h3>
+                        <p>Graphic identity and applications.</p>
                         <span>04 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding05.jpg" alt="Branding project 05">
+                    <img src="gallery/Papeleria 2.jpeg" alt="Branding project 05">
 
                     <div class="collection-info">
-                        <h3>Project 05</h3>
-                        <p>Identity and visual communication.</p>
+                        <h3>Warhol Editorial Spread</h3>
+                        <p>Graphic identity and applications.</p>
                         <span>05 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding06.jpg" alt="Branding project 06">
+                    <img src="gallery/MM 1.png" alt="Branding project 06">
 
                     <div class="collection-info">
-                        <h3>Project 06</h3>
+                        <h3>Marilyn</h3>
                         <p>Graphic identity and applications.</p>
                         <span>06 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding07.jpg" alt="Branding project 07">
+                    <img src="gallery/MM 2.jpeg" alt="Branding project 07">
 
                     <div class="collection-info">
-                        <h3>Project 07</h3>
-                        <p>Typography and visual language.</p>
+                        <h3>Sculptural Forms</h3>
+                        <p>Graphic identity and applications.</p>
                         <span>07 / BRANDING — 2026</span>
                     </div>
                 </article>
 
                 <article class="collection-project">
-                    <img src="img/branding08.jpg" alt="Branding project 08">
+                    <img src="gallery/MM 3.jpeg" alt="Branding project 08">
 
                     <div class="collection-info">
-                        <h3>Project 08</h3>
-                        <p>Brand identity and creative direction.</p>
+                        <h3>In (Art) We Trust</h3>
+                        <p>Graphic identity and applications.</p>
                         <span>08 / BRANDING — 2026</span>
                     </div>
                 </article>
@@ -239,7 +262,7 @@
             PHOTOGRAPHY
         ======================================= -->
 
-        <section class="rooms-collection" data-category="photography">
+        <section class="rooms-collection" data-category="photography" hidden>
 
             <div class="collection-header">
                 <h2>Heat Wave in Paris.</h2>
@@ -251,8 +274,8 @@
                     <img src="gallery/Home 1.jpeg" alt="Photography 01">
 
                     <div class="collection-info">
-                        <h3>Untitled 01</h3>
-                        <p>Photography series.</p>
+                        <h3>Going Separate Ways</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>01 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -261,8 +284,8 @@
                     <img src="gallery/Photography 2.jpeg" alt="Photography 02">
 
                     <div class="collection-info">
-                        <h3>Untitled 02</h3>
-                        <p>Photography series.</p>
+                        <h3>The Seine in the Sun</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>02 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -271,8 +294,8 @@
                     <img src="gallery/Photography 3.jpeg" alt="Photography 03">
 
                     <div class="collection-info">
-                        <h3>Untitled 03</h3>
-                        <p>Photography series.</p>
+                        <h3>DTMF</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>03 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -281,8 +304,8 @@
                     <img src="gallery/Photography 4.jpeg" alt="Photography 04">
 
                     <div class="collection-info">
-                        <h3>Untitled 04</h3>
-                        <p>Photography series.</p>
+                        <h3>Across the Light</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>04 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -291,8 +314,8 @@
                     <img src="gallery/Photography 5.jpeg" alt="Photography 05">
 
                     <div class="collection-info">
-                        <h3>Untitled 05</h3>
-                        <p>Photography series.</p>
+                        <h3>Paulita</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>05 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -301,8 +324,8 @@
                     <img src="gallery/Photography 6.jpeg" alt="Photography 06">
 
                     <div class="collection-info">
-                        <h3>Untitled 06</h3>
-                        <p>Photography series.</p>
+                        <h3>Piko Tres</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>06 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -311,8 +334,8 @@
                     <img src="gallery/Photography 7.jpeg" alt="Photography 07">
 
                     <div class="collection-info">
-                        <h3>Untitled 07</h3>
-                        <p>Photography series.</p>
+                        <h3>Down the Block</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>07 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -321,8 +344,8 @@
                     <img src="gallery/Photography 8.jpeg" alt="Photography 08">
 
                     <div class="collection-info">
-                        <h3>Untitled 08</h3>
-                        <p>Photography series.</p>
+                        <h3>Galerie 3</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>08 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -331,8 +354,8 @@
                     <img src="gallery/Photography 9.jpeg" alt="Photography 09">
 
                     <div class="collection-info">
-                        <h3>Untitled 09</h3>
-                        <p>Photography series.</p>
+                        <h3>LUX</h3>
+                        <p>Heat Wave in Paris.</p>
                         <span>09 / PHOTOGRAPHY — 2026</span>
                     </div>
                 </article>
@@ -340,6 +363,79 @@
 
             </div>
 
+
+            <!-- SECOND PHOTOGRAPHY COLLECTION -->
+
+            <div class="collection-group">
+
+                <!-- HEADER -->
+
+                <div class="collection-header">
+
+                    <h2>Claudio.</h2>
+
+                </div>
+
+
+                <!-- PHOTOGRAPHY GRID -->
+
+                <div class="photo-series-grid">
+
+
+                    <!-- VERTICAL PHOTOGRAPH -->
+
+                    <div class="photo-series-vertical">
+
+                        <figure class="photo-series-item">
+
+                            <img src="gallery/Claudio 1.jpeg"
+                                alt="Vertical photograph">
+
+                            <figcaption>001</figcaption>
+
+                        </figure>
+
+                    </div>
+
+
+                    <!-- HORIZONTAL PHOTOGRAPHS -->
+
+                    <div class="photo-series-horizontal">
+
+                        <figure class="photo-series-item">
+
+                            <img src="gallery/Claudio 2.jpeg"
+                                alt="Horizontal photograph">
+
+                            <figcaption>002</figcaption>
+
+                        </figure>
+
+
+                        <figure class="photo-series-item">
+
+                            <img src="gallery/Claudio 4.jpeg"
+                                alt="Horizontal photograph">
+
+                            <figcaption>003</figcaption>
+
+                        </figure>
+
+
+                        <figure class="photo-series-item">
+
+                            <img src="gallery/Claudio 5.jpeg"
+                                alt="Horizontal photograph">
+
+                            <figcaption>004</figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </div>
+
+            </div>
         </section>
 
 
@@ -347,7 +443,7 @@
         POSTER DESIGN
     ======================================= -->
 
-    <section class="rooms-collection" data-category="poster">
+    <section class="rooms-collection" data-category="poster" hidden>
 
 
         <!-- CALVIN KLEIN -->
@@ -429,7 +525,7 @@
             SHORT FILM
         ======================================= -->
 
-        <section class="rooms-collection" data-category="film">
+        <section class="rooms-collection" data-category="film" hidden>
 
             <div class="collection-header">
                 <h2>Short Film.</h2>
@@ -504,23 +600,19 @@
 
         <div class="footer-top">
 
-            <h1>
-                <br>
-                paula<sup>®</sup>
-            </h1>
+            <div class="footer-brand">
+                <h1>paula<sup>®</sup></h1>
+                <p>Graphic &amp; Multimedia Design</p>
+                <p>Based in Madrid, Spain</p>
+            </div>
+
+        </div>
 
         </div>
 
         <div class="footer-bottom">
-
-            <span>
-                © 2026 ALL RIGHTS RESERVED.
-            </span>
-
-            <a href="#">
-                DESIGNED WITH INTENTION.
-            </a>
-
+            <span>© 2026 ALL RIGHTS RESERVED.</span>
+            <span>DESIGNED WITH INTENTION.</span>
         </div>
 
     </footer>

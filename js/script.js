@@ -392,8 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // INITIAL CATEGORY
 
-    filterCollections("all");
+    filterCollections("collage");
 
 });
-
 

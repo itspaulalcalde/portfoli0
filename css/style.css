@@ -3740,3 +3740,403 @@ body:has(.video-hero) .site-nav a::after {
     }
 
 }
+
+/* ==========================================
+   PERSONAL ARCHIVE — FREE COMPOSITION
+========================================== */
+
+.archive-grid {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 1400px;
+
+    height: auto;
+    aspect-ratio: 1 / 1.55;
+
+    margin: 0 auto;
+}
+
+
+/* PHOTOGRAPHS */
+
+.archive-photo {
+    position: absolute;
+
+    width: 20%;
+    margin: 0;
+}
+
+
+/* IMAGE FORMAT */
+
+.archive-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+
+    overflow: hidden;
+}
+
+.archive-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+
+/* CAPTIONS */
+
+.archive-photo figcaption {
+    font-size: 10px;
+    font-weight: 400;
+
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   INDIVIDUAL POSITIONS
+========================================== */
+
+.archive-photo-01 {
+    top: 0%;
+    left: 8%;
+}
+
+.archive-photo-02 {
+    top: 9%;
+    left: 75%;
+}
+
+.archive-photo-03 {
+    top: 28%;
+    left: 35%;
+}
+
+.archive-photo-04 {
+    top: 48%;
+    left: 0%;
+}
+
+.archive-photo-05 {
+    top: 59%;
+    left: 58%;
+}
+
+.archive-photo-06 {
+    top: 80%;
+    left: 26%;
+}
+
+
+/* HOVER */
+
+.archive-photo:hover img {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   SECOND PHOTOGRAPHY COLLECTION
+========================================== */
+
+.photo-series-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+    align-items: start;
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+
+/* VERTICAL PHOTOGRAPH */
+
+.photo-series-vertical {
+    width: 100%;
+}
+
+
+/* HORIZONTAL PHOTOGRAPHS */
+
+.photo-series-horizontal {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+
+/* INDIVIDUAL PHOTOGRAPHS */
+
+.photo-series-item {
+    width: 100%;
+    margin: 0;
+}
+
+.photo-series-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border-radius: 0;
+}
+
+
+/* VERTICAL FORMAT */
+
+.photo-series-vertical img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+
+/* HORIZONTAL FORMAT */
+
+.photo-series-horizontal img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+
+/* IMAGE CAPTIONS */
+
+.photo-series-item figcaption {
+    font-size: 10px;
+    font-weight: 400;
+
+
+    margin-top: 8px;
+}
+
+
+/* SUBTLE HOVER */
+
+.photo-series-item:hover img {
+    opacity: 0.85;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .photo-series-grid {
+        gap: 20px;
+    }
+
+    .photo-series-horizontal {
+        gap: 20px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .photo-series-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .photo-series-vertical {
+        width: 75%;
+        margin: 0 auto;
+    }
+
+    .photo-series-horizontal {
+        gap: 25px;
+    }
+
+}
+
+
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.footer-contact {
+    color: inherit;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-contact:hover,
+.footer-contact:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer {
+    background: #111;
+    color: #fff;
+    padding: 64px clamp(24px, 5vw, 80px) 24px;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 32px clamp(32px, 6vw, 96px);
+    align-items: end;
+    padding-bottom: 40px;
+}
+
+.footer-brand h1 {
+    margin: 0 0 16px;
+    font-size: clamp(56px, 9vw, 112px);
+    line-height: .9;
+    letter-spacing: -.07em;
+}
+
+.footer-brand sup {
+    font-size: .24em;
+    letter-spacing: normal;
+    margin-left: .15em;
+}
+
+.footer-brand p,
+.footer-label {
+    margin: 0;
+    color: #b5b5b5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer-nav,
+.footer-contact {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+.footer-label {
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.footer-top a {
+    color: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.footer-top a:hover,
+.footer-top a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    border-top: 1px solid #3b3b3b;
+    padding-top: 20px;
+    color: #b5b5b5;
+    font-size: 10px;
+    letter-spacing: .06em;
+}
+
+@media (max-width: 640px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+.footer .footer-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+}
+
+.footer-links {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+}
+
+.footer .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 24px;
+}
+
+.footer .footer-email {
+    color: #b5b5b5;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .footer .footer-top {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .footer-links {
+        justify-items: start;
+    }
+
+    .footer .footer-nav {
+        justify-content: flex-start;
+    }
+}
+
+.footer .footer-top {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.footer .footer-brand {
+    text-align: right;
+}
+
+.footer .footer-brand h1 {
+    margin: 0 0 24px;
+}
+
+.footer .footer-brand p {
+    margin: 0;
+}
+
+
+.diary-intro .diary-heading p {
+    hyphens: none;
+    word-break: normal;
+    overflow-wrap: normal;
+    white-space: normal;
+    text-align: left;
+    text-wrap: balance;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
+}
+
+.rooms-collection[hidden] {
+    display: none;
+}
